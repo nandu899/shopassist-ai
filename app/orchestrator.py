@@ -1,5 +1,6 @@
 from app.agents.intent_classifier import classify_intent
 from app.models.intent import Intent, ClassificationResult
+from app.agents.shopping_agent import shopping_agent
 
 
 async def route_classification(
@@ -11,7 +12,9 @@ async def route_classification(
         answer = "Human support integration is coming soon."
 
     elif result.intent == Intent.PRODUCT_AVAILABILITY:
-        answer = "Inventory integration is coming soon."
+        answer = await shopping_agent(
+        result.product_name
+    )
 
     elif result.intent == Intent.RETURN_POLICY:
         answer = "Policy search is coming soon."

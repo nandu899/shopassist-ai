@@ -1,0 +1,20 @@
+[
+  {
+    "product_id": "P001",
+    "name": "Samsung Galaxy A55",
+    "price": 29999,
+    "stock": 15
+  },
+  {
+    "product_id": "P002",
+    "name": "Sony Headphones",
+    "price": 7999,
+    "stock": 0
+  },
+  {
+    "product_id": "P003",
+    "name": "Apple iPhone 16",
+    "price": 69999,
+    "stock": 8
+  }
+]
