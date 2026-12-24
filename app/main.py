@@ -5,6 +5,7 @@ from httpcore2 import request
 from pydantic import BaseModel, Field
 from app.llm_client import generate_response
 from app.prompts import SHOPASSIST_PROMPT
+from app.orchestrator import handle_message
 
 app = FastAPI(
     title="My FastAPI Application",
@@ -31,7 +32,9 @@ class ChatRequest(BaseModel):
     summary="Chat",
     description="Send a message to the AI assistant.",
 )
-def chat(chat_request: ChatRequest):
-    print("chat_request.message", chat_request.message)
-    answer = generate_response(SHOPASSIST_PROMPT, chat_request.message)
-    return {"answer": answer}
+async def chat(chat_request: ChatRequest):
+    result = await handle_message(chat_request.message)
+    return {
+        "answer": result["answer"],
+        "intent": result["intent"],
+    }
