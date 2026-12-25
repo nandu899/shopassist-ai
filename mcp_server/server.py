@@ -1,12 +1,19 @@
 import json
 
 from pathlib import Path
+import sys
 from mcp.server import MCPServer
 
 mcp = MCPServer("ShopAssist")
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+    
+from app.rag.retriever import retrieve_policies
 PRODUCTS_FILE = ROOT / "data" / "products.json"
 
 def load_products():
@@ -23,7 +30,6 @@ def check_inventory(product_name: str) -> str:
     using the ShopAssist inventory system.
     """
 
-  
     words = product_name.strip().casefold().split()
 
     if not words:
@@ -92,7 +98,18 @@ Instructions:
 
 Keep responses friendly and concise.
 """
+@mcp.tool()
+def search_policy(question: str) -> str:
+    """
+    Search approved return and refund policy documents.
+    Returns policy text and source references.
+    """
+    
+    matches = retrieve_policies(question)
 
+    return json.dumps({
+        "matches": matches
+    })
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")

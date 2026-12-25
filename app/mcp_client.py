@@ -15,7 +15,8 @@ SERVER_PARAMS = StdioServerParameters(
 )
 
 ALLOWED_TOOLS = {
-    "check_inventory"
+    "check_inventory",
+    "search_policy"
 }
 
 
