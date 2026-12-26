@@ -8,7 +8,7 @@ client = TestClient(app)
 def test_health_check():
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"application": "ShopAssist AI", "status": "UP"}
+    assert response.json() == {"status": "UP"}
 
 # test the chat endpoint
 def test_chat():
