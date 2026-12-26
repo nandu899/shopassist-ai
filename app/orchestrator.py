@@ -1,6 +1,7 @@
 from app.agents.intent_classifier import classify_intent
 from app.models.intent import Intent, ClassificationResult
 from app.agents.shopping_agent import shopping_agent
+from app.agents.policy_agent import policy_agent
 
 
 async def route_classification(
@@ -17,7 +18,7 @@ async def route_classification(
     )
 
     elif result.intent == Intent.RETURN_POLICY:
-        answer = "Policy search is coming soon."
+        answer = await policy_agent(message)
 
     elif result.intent == Intent.RETURN_REQUEST:
         answer = "Return processing is coming soon."
