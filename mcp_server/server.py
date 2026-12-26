@@ -6,8 +6,6 @@ from mcp.server import MCPServer
 
 mcp = MCPServer("ShopAssist")
 
-ROOT = Path(__file__).resolve().parents[1]
-
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
